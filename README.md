@@ -5,7 +5,6 @@ Gateway-/proxy-applikasjon for at pensjonsrelaterte applikasjoner i allmenn sky 
 Støttede tjenester:
 
 - Gandalf STS
-- Norsk Pensjon (via partner-gateway)
 - Tjenestepensjonsordninger (via partner-gateway)
 
 For å benytte endepunktene kreves *bearer*-token (TokenX, Entra ID On-Behalf-Of, eller Client credentials).
