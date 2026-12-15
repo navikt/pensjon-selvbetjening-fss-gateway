@@ -44,10 +44,6 @@ spec:
         - id: elastic
         - id: loki
   env:
-    - name: PEP_GW_URL
-      value: https://pep-gw.oera.no:9443
-    - name: SPK_URL
-      value: https://api.prod.spk.no
     - name: STS_URL
       value: http://security-token-service.aura.svc.nais.local
     - name: FSSGW_LOGGING_LEVEL
@@ -66,9 +62,6 @@ spec:
     enabled: true
   maskinporten:
     enabled: true
-    scopes:
-      consumes:
-        - name: "spk:nav"
   accessPolicy:
     inbound:
       rules:
@@ -78,9 +71,3 @@ spec:
         - application: pensjonssimulator
           namespace: pensjonskalkulator
           cluster: prod-gcp
-    outbound:
-      external:
-        - host: api.prod.spk.no
-        - host: pep-gw.oera.no
-          ports:
-            - port: 9443

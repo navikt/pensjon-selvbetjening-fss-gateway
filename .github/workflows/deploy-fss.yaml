@@ -70,26 +70,6 @@ jobs:
           CLUSTER: dev-fss
           IMAGE: ${{ needs.build.outputs.image }}
           RESOURCE: .nais/dev-fss.yml
-  deploy-q0-q1:
-    name: Deploy Q0, Q1 to dev-fss
-    needs: [ build ]
-    if: github.event.inputs.prod != 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-    strategy:
-      matrix:
-        environment: [q0, q1]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Deploy to dev-fss
-        uses: nais/deploy/actions/deploy@v3
-        env:
-          CLUSTER: dev-fss
-          IMAGE: ${{ needs.build.outputs.image }}
-          RESOURCE: .nais/dev-fss-multienv.yml
-          VAR: environment=${{ matrix.environment }}
   deploy-prod:
     name: Deploy to prod-fss
     needs: [ build ]
