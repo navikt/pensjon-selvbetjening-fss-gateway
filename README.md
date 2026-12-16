@@ -4,7 +4,7 @@ Gateway-/proxy-applikasjon for at pensjonsrelaterte applikasjoner i allmenn sky 
 
 Støttede tjenester:
 
-- Gandalf STS
+- (ingen – appen arkiveres)
 
 For å benytte endepunktene kreves *bearer*-token (TokenX, Entra ID On-Behalf-Of, eller Client credentials).
 
